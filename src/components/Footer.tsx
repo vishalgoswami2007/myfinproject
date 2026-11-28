@@ -2,7 +2,7 @@
 
 import { Link } from "react-router-dom";
 
-const email = "vishalgoswami@gmail.com"; // Apna exact email daalna
+const email = "vishal.goswami.dev@gmail.com"; // Apna exact email daalna
 
 export default function Footer() {
   return (
@@ -32,12 +32,12 @@ export default function Footer() {
               Navigation
             </h4>
             <ul className="space-y-3 text-sm text-muted">
-              <li><Link to="#home" className="hover:text-foreground transition-colors">Home</Link></li>
-              <li><Link to="#about" className="hover:text-foreground transition-colors">About & Roadmap</Link></li>
-              <li><Link to="#services" className="hover:text-foreground transition-colors">Freelance Services</Link></li>
-              <li><Link to="#skills" className="hover:text-foreground transition-colors">Skills & Tech Stack</Link></li>
-              <li><Link to="#projects" className="hover:text-foreground transition-colors">Projects & Case Studies</Link></li>
-              <li><Link to="#blogs" className="hover:text-foreground transition-colors">Blogs & Insights</Link></li>
+              <li><Link to="/" className="hover:text-foreground transition-colors">Home</Link></li>
+              <li><Link to="/about" className="hover:text-foreground transition-colors">About & Roadmap</Link></li>
+              <li><Link to="/services" className="hover:text-foreground transition-colors">Freelance Services</Link></li>
+              <li><Link to="/skills" className="hover:text-foreground transition-colors">Skills & Tech Stack</Link></li>
+              <li><Link to="/projects" className="hover:text-foreground transition-colors">Projects & Case Studies</Link></li>
+              <li><Link to="/blogs" className="hover:text-foreground transition-colors">Blogs & Insights</Link></li>
             </ul>
           </div>
 
@@ -53,7 +53,7 @@ export default function Footer() {
                 </a>
               </li>
               <li>
-                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors">
+                <a href="https://www.linkedin.com/in/vishal-goswami-81422136b" target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors">
                   LinkedIn ↗
                 </a>
               </li>
@@ -63,9 +63,9 @@ export default function Footer() {
                 </a>
               </li>
               <li>
-                <a href="#" className="hover:text-foreground transition-colors">
+                <Link to="/" className="hover:text-foreground transition-colors">
                   Book a Strategy Call ↗
-                </a>
+                </Link>
               </li>
             </ul>
           </div>
