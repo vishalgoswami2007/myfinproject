@@ -1,16 +1,16 @@
 // src/components/Navbar.tsx
 "use client";
-
+import { Link } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 
 const navLinks = [
-  { name: "Home", href: "#home" },
-  { name: "About & Roadmap", href: "#about" },
-  { name: "Services", href: "#services" },
-  { name: "Skills & Tech", href: "#skills" },
-  { name: "Projects", href: "#projects" },
-  { name: "Blogs", href: "#blogs" },
+  { name: "Home", href: "/" },
+  { name: "About & Roadmap", href: "/about" },
+  { name: "Services", href: "/services" },
+  { name: "Skills & Tech", href: "/skills" },
+  { name: "Projects", href: "/projects" },
+  { name: "Blogs", href: "/blogs" },
 ];
 
 export default function Navbar() {
@@ -41,24 +41,24 @@ export default function Navbar() {
         <ul className="hidden md:flex items-center space-x-8">
           {navLinks.map((link) => (
             <li key={link.name}>
-              <a
-                href={link.href}
+              <Link
+                to={link.href}
                 className="text-sm font-medium text-muted hover:text-foreground transition-colors"
               >
                 {link.name}
-              </a>
+              </Link>
             </li>
           ))}
         </ul>
 
         {/* Desktop CTA */}
         <div className="hidden md:block">
-          <a
-            href="#contact"
+          <Link
+            to="/contact"
             className="bg-foreground text-background px-6 py-2.5 rounded-full text-sm font-semibold hover:bg-transparent hover:text-foreground border border-foreground transition-all duration-300"
           >
             Book a Strategy Call →
-          </a>
+          </Link>
         </div>
 
         {/* Mobile Toggle */}
@@ -76,22 +76,22 @@ export default function Navbar() {
       {isMobileMenuOpen && (
         <div className="md:hidden bg-[#08090B] border-b border-border px-6 py-4 space-y-4">
           {navLinks.map((link) => (
-            <a
+            <Link
               key={link.name}
-              href={link.href}
+              to={link.href}
               onClick={() => setIsMobileMenuOpen(false)}
               className="block text-sm font-medium text-muted hover:text-foreground"
             >
               {link.name}
-            </a>
+            </Link>
           ))}
-          <a
-            href="#contact"
+          <Link
+            to="/contact"
             onClick={() => setIsMobileMenuOpen(false)}
             className="block w-full text-center bg-foreground text-background px-6 py-2.5 rounded-full text-sm font-semibold"
           >
             Book a Strategy Call →
-          </a>
+          </Link>
         </div>
       )}
     </header>
