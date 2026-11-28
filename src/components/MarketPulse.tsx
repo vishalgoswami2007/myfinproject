@@ -27,7 +27,7 @@ export default function MarketPulse() {
   return (
     <section className="py-24 border-t border-border/50 bg-[#08090B] overflow-hidden relative">
       <div className="absolute inset-0 opacity-[0.02] pointer-events-none">
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#F5F3EF_1px,transparent_1px),linear-gradient(to_bottom,#F5F3EF_1px,transparent_1px)] bg-[size:3rem_3rem]" />
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,#F5F3EF_1px,transparent_1px),linear-gradient(to_bottom,#F5F3EF_1px,transparent_1px)] bg-size[3rem_3rem]" />
       </div>
 
       <div className="max-w-7xl mx-auto px-6 relative z-10">
@@ -55,7 +55,7 @@ export default function MarketPulse() {
           </div>
         </div>
 
-        <div className="bg-[#121418] border border-border rounded-2xl p-6 h-[400px] w-full relative">
+        <div className="bg-[#121418] border border-border rounded-2xl p-6 h-100 w-full relative">
           <ResponsiveContainer width="100%" height="100%">
             <AreaChart data={data} margin={{ top: 10, right: 0, left: 0, bottom: 0 }}>
               <defs>

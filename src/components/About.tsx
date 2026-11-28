@@ -52,7 +52,7 @@ export default function About() {
           <div className="space-y-8 border-l border-border/50 pl-8">
             {journeySteps.map((step) => (
               <div key={step.title} className="relative">
-                <div className="absolute -left-[41px] top-1 w-3 h-3 bg-foreground rounded-full" />
+                <div className="absolute -left-10.25 top-1 w-3 h-3 bg-foreground rounded-full" />
                 <h4 className="font-serif text-xl font-semibold mb-2">{step.title}</h4>
                 <p className="text-sm text-muted">{step.description}</p>
               </div>

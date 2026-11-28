@@ -30,7 +30,7 @@ export default function Projects() {
 
               <h3 className="font-serif text-2xl font-semibold mb-2">{project.title}</h3>
               <p className="text-sm text-foreground/80 font-medium mb-4">{project.subtitle}</p>
-              <p className="text-sm text-muted leading-relaxed mb-6 flex-grow">{project.description}</p>
+              <p className="text-sm text-muted leading-relaxed mb-6 grow">{project.description}</p>
 
               <div className="flex flex-wrap gap-2 mb-6">
                 {project.tech.map((t) => (

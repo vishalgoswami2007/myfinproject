@@ -47,8 +47,8 @@ export default function Skills() {
       </div>
 
       {/* Fade edges */}
-      <div className="absolute left-0 top-0 w-32 h-full bg-gradient-to-r from-background to-transparent pointer-events-none z-10" />
-      <div className="absolute right-0 top-0 w-32 h-full bg-gradient-to-l from-background to-transparent pointer-events-none z-10" />
+      <div className="absolute left-0 top-0 w-32 h-full bg-linear-to-r from-background to-transparent pointer-events-none z-10" />
+      <div className="absolute right-0 top-0 w-32 h-full bg-linear-to-l from-background to-transparent pointer-events-none z-10" />
     </section>
   );
 }

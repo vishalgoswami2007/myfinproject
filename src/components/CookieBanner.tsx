@@ -23,7 +23,7 @@ export default function CookieBanner() {
   if (!isVisible) return null;
 
   return (
-    <div className="fixed bottom-0 left-0 w-full z-[100] p-4 animate-fade-in">
+    <div className="fixed bottom-0 left-0 w-full z-100 p-4 animate-fade-in">
       <div className="max-w-7xl mx-auto bg-[#121418] border border-border rounded-xl p-4 md:p-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 shadow-2xl backdrop-blur-md">
         <div className="flex-1 pr-4">
           <p className="text-sm text-muted leading-relaxed">
