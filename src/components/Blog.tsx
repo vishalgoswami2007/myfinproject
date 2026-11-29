@@ -1,82 +1,73 @@
 // src/components/Blog.tsx
 
-interface BlogPost {
-  title: string;
-  date: string;
-  readTime: string;
-  description: string;
-}
-
-const blogPosts: BlogPost[] = [
-  {
-    title: "What Sitting on a Live Brokerage Desk Taught Me About Why 90% of Retail Traders Lose",
-    date: "March 19, 2026",
-    readTime: "8 min read",
-    description:
-      "My firsthand observations on order flow, over-leveraging, and why risk management beats prediction every single time.",
-  },
-  {
-    title: "Building a Rule-Based Swing Trading System That Survives a 9-to-5 Analyst Schedule",
-    date: "March 26, 2026",
-    readTime: "6 min read",
-    description:
-      "How I combine daily timeframe price action, GTT orders, and strict position sizing without staring at screens all day.",
-  },
-  {
-    title: "The Rise of AI & Python in Modern Risk Management: Why Traditional Excel Alone Isn't Enough",
-    date: "September 12, 2026",
-    readTime: "7 min read",
-    description:
-      "My take on how fintech and global trading desks in London, Frankfurt, and New York are automating risk workflows.",
-  },
-  {
-    title: "Value-at-Risk (VaR) & Drawdown Control: Institutional Risk Rules Every Independent Trader Should Steal",
-    date: "November 21, 2026",
-    readTime: "9 min read",
-    description:
-      "Breaking down core FRM risk concepts into practical, everyday portfolio protection rules.",
-  },
-  {
-    title: "Why US & European Prop Desks Prefer Data-Driven Analysts Over Gut-Feel Traders",
-    date: "November 27, 2026",
-    readTime: "5 min read",
-    description:
-      "A deep dive into the hiring shift across London and New York, and how mastering Python/SQL is now the ultimate edge for global finance careers.",
-  },
-];
+import { Link } from "react-router-dom";
+import { blogPosts } from "../lib/data";
 
 export default function Blog() {
-  return (
-    <section id="blogs" className="py-24 border-t border-border/50">
-      <div className="max-w-7xl mx-auto px-6">
-        <p className="text-sm font-semibold tracking-[0.2em] text-muted uppercase mb-4">
-          Blogs & Market Insights
-        </p>
-        <h2 className="font-serif text-4xl md:text-5xl font-bold mb-12">
-          First-person analytical perspective.
-        </h2>
+  const featuredPosts = blogPosts.slice(0, 3);
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {blogPosts.map((post, index) => (
-            <article key={index} className="group cursor-pointer">
-              <div className="bg-[#121418] border border-border rounded-xl h-48 mb-6 flex items-center justify-center group-hover:border-foreground/30 transition-colors">
-                <span className="text-muted/30 text-xs tracking-widest uppercase">
-                  Vishal Goswami — Editorial
-                </span>
+  return (
+    <section id="blogs" className="py-24 border-t border-border/50 bg-[#08090B]">
+      <div className="max-w-7xl mx-auto px-6">
+        
+        {/* Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+          <div>
+            <p className="text-sm font-semibold tracking-[0.2em] text-muted uppercase mb-4">
+              Blogs & Market Insights
+            </p>
+            <h2 className="font-serif text-4xl md:text-5xl font-bold">
+              From the Desk.
+            </h2>
+          </div>
+          <Link 
+            to="/blogs" 
+            className="inline-flex items-center gap-2 text-sm font-semibold text-foreground hover:text-muted transition-colors border-b border-foreground pb-1"
+          >
+            View All Articles →
+          </Link>
+        </div>
+
+        {/* Blog Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {featuredPosts.map((post) => (
+            <Link to={`/blog/${post.id}`} key={post.id} className="group flex flex-col">
+              {/* Image Thumbnail */}
+              <div className="relative w-full h-56 rounded-2xl overflow-hidden mb-6 border border-border/50 bg-[#121418]">
+                <img 
+                  src={post.coverImage} 
+                  alt={post.title} 
+                  className="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500"
+                />
+                <div className="absolute top-4 left-4">
+                  <span className="bg-[#08090B]/80 backdrop-blur-md text-xs font-semibold tracking-wider text-foreground px-3 py-1.5 rounded-full border border-border/50">
+                    {post.category}
+                  </span>
+                </div>
               </div>
 
-              <div className="flex items-center gap-4 text-xs text-muted mb-3 uppercase tracking-wider">
+              {/* Meta info */}
+              <div className="flex items-center gap-3 text-xs text-muted mb-3 font-medium">
                 <span>{post.date}</span>
                 <span>•</span>
                 <span>{post.readTime}</span>
               </div>
-              <h3 className="font-serif text-2xl font-semibold mb-3 group-hover:text-muted transition-colors">
+
+              {/* Title & Desc */}
+              <h3 className="font-serif text-xl font-bold mb-3 group-hover:text-muted transition-colors line-clamp-2">
                 {post.title}
               </h3>
-              <p className="text-muted text-sm leading-relaxed">{post.description}</p>
-            </article>
+              <p className="text-muted text-sm leading-relaxed mb-6 grow line-clamp-3">
+                {post.description}
+              </p>
+
+              <div className="mt-auto inline-flex items-center text-sm font-semibold text-foreground group-hover:text-muted transition-colors">
+                Read Article →
+              </div>
+            </Link>
           ))}
         </div>
+
       </div>
     </section>
   );

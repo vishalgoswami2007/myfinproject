@@ -62,3 +62,22 @@ html {
     animation: marquee-scroll-reverse 50s linear infinite !important;
   }
 }
+
+/* src/index.css (End me add karo) */
+
+@layer utilities {
+  /* ... (Tere purane marquee keyframes) ... */
+
+  @keyframes radar-ping {
+    0% { transform: scale(0.8); opacity: 1; }
+    100% { transform: scale(2.5); opacity: 0; }
+  }
+
+  .animate-radar-ring {
+    animation: radar-ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+  
+  .animate-radar-ring-delayed {
+    animation: radar-ping 2s cubic-bezier(0, 0, 0.2, 1) infinite 0.6s;
+  }
+}

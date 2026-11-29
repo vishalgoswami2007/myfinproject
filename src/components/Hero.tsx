@@ -1,7 +1,7 @@
 // src/components/Hero.tsx
 
 import HeroQuantVisual from "./HeroQuantVisual";
-
+import { Link } from "react-router-dom";
 const trustItems = [
   "Live brokerage floor exposure (Anand Rathi)",
   "Python / SQL / Power BI Stack",
@@ -41,18 +41,18 @@ export default function Hero() {
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4">
-              <a
-                href="#services"
+              <Link
+                to="/services"
                 className="bg-foreground text-background px-8 py-4 rounded-full text-sm font-semibold text-center hover:bg-transparent hover:text-foreground border border-foreground transition-all duration-300"
               >
                 Explore Freelance Services →
-              </a>
-              <a
-                href="#blogs"
+              </Link>
+              <Link
+                to="/blogs"
                 className="bg-transparent text-foreground px-8 py-4 rounded-full text-sm font-semibold text-center hover:bg-foreground hover:text-background border border-border transition-all duration-300"
               >
                 Read Market Insights
-              </a>
+              </Link>
             </div>
           </div>
 

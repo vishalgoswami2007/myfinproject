@@ -23,7 +23,7 @@ export const projects: Project[] = [
     tech: ["Python", "SciPy", "Power BI"],
     status: "In Development",
     expectedRelease: "Q3 2026",
-    coverImage: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?q=80&w=2070&auto=format&fit=crop",
+    coverImage: "https://images.unsplash.com/photo-1629339942248-45d4b10c8c2f?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
     caseStudy: [
       "AlphaGuard is designed to answer the most critical question for any fund manager: 'What is my worst-case scenario?' It calculates Value-at-Risk (VaR) at 95% and 99% confidence levels, along with Expected Shortfall (CVaR) and Maximum Drawdown.",
       "The system includes a comprehensive stress-testing module that simulates historical crashes (like 2008 and COVID-2020) to see how the portfolio would perform under extreme market conditions.",
@@ -40,7 +40,7 @@ export const projects: Project[] = [
     tech: ["SQL", "Python", "Power BI"],
     status: "In Development",
     expectedRelease: "Q4 2026",
-    coverImage: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070&auto=format&fit=crop",
+    coverImage: "https://images.unsplash.com/photo-1628348068343-c6a848d2b6dd?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
     caseStudy: [
       "Built from firsthand experience on the brokerage floor, ExecutionPulse analyzes over 50,000 simulated client trades to identify behavioral patterns that lead to account blow-ups.",
       "Using complex SQL queries (CTEs, Window Functions) and Python's Random Forest models, the system predicts which clients are at high risk of churning due to over-leveraging.",
@@ -57,7 +57,7 @@ export const projects: Project[] = [
     tech: ["Python", "Backtrader", "Pandas"],
     status: "In Development",
     expectedRelease: "Q1 2027",
-    coverImage: "https://images.unsplash.com/photo-1642543492481-44e81e3914a7?q=80&w=2070&auto=format&fit=crop",
+    coverImage: "https://plus.unsplash.com/premium_photo-1681487769650-a0c3fbaed85a?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
     caseStudy: [
       "StratForge is a rule-based backtesting engine designed to eliminate emotion from swing trading. It tests strategies across 10 years of NIFTY 500 data, accounting for slippage and brokerage charges.",
       "The core feature is Walk-Forward Optimization (WFO), which proves that a strategy isn't just curve-fitted to past data but actually survives different market cycles (Bull, Bear, and Sideways).",
@@ -287,7 +287,7 @@ If you want to survive in this game, stop asking "How much can I make?" and star
     readTime: "6 min read",
     category: "Trading Systems",
     description: "How I combine daily timeframe price action, GTT orders, and strict position sizing without staring at screens all day.",
-    coverImage: "https://images.unsplash.com/photo-1642543492481-44e81e3914a7?q=80&w=2070&auto=format&fit=crop",
+    coverImage: "https://plus.unsplash.com/premium_photo-1681487769650-a0c3fbaed85a?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
     content: `
 Being a full-time analyst means I cannot stare at 1-minute charts all day. That's a recipe for burnout and bad decisions. The solution? A fully rule-based swing trading system.
 
@@ -377,7 +377,7 @@ The bar has been raised. If you want to compete globally, you need to be an anal
     readTime: "8 min read",
     category: "Market Structure",
     description: "Understanding the mechanics behind price manipulation, liquidity sweeps, and why your stop loss gets hit exactly before the move.",
-    coverImage: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?q=80&w=2070&auto=format&fit=crop",
+    coverImage: "https://plus.unsplash.com/premium_photo-1664476845274-27c2dabdd7f0?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
     content: `
 Have you ever placed a stop loss, only to see the market hit it and then immediately reverse in your favor? It's not bad luck. It's market microstructure and liquidity.
 

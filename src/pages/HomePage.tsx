@@ -1,7 +1,6 @@
 // src/pages/HomePage.tsx
 
-import { useEffect } from "react";
-import { useLocation } from "react-router-dom";
+
 import Navbar from "../components/Navbar";
 import Hero from "../components/Hero";
 import About from "../components/About";
@@ -14,12 +13,9 @@ import Footer from "../components/Footer";
 import CookieBanner from "../components/CookieBanner";
 
 export default function HomePage() {
-  const { pathname } = useLocation();
-
-  // Jab bhi Home page load ho, top pe scroll karo
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
+  // useEffect(() => {
+  //   window.scrollTo(0, 0);
+  // }, [pathname]);
 
   return (
     <main className="min-h-screen bg-background text-foreground overflow-x-hidden">
