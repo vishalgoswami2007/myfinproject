@@ -1,110 +1,226 @@
 // src/components/MarketPulse.tsx
-"use client";
 
-import {
-  AreaChart,
-  Area,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  ResponsiveContainer,
-} from "recharts";
-
-function generateData() {
-  let value = 100;
-  const data = [];
-  for (let i = 0; i < 30; i++) {
-    value = value + Math.random() * 4 - 1;
-    data.push({ name: `Day ${i + 1}`, value: Math.round(value * 100) / 100 });
-  }
-  return data;
-}
-
-const data = generateData();
+import { useEffect, useRef, useState } from "react";
 
 export default function MarketPulse() {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [price, setPrice] = useState(1000.0);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    let animationFrameId: number;
+    const dpr = window.devicePixelRatio || 1;
+    
+    // Set canvas size
+    const width = canvas.parentElement?.clientWidth || 800;
+    const height = 400;
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
+    ctx.scale(dpr, dpr);
+
+    // Chart data structures
+    let candles: { open: number; close: number; high: number; low: number; x: number }[] = [];
+    let currentPrice = 1000.0;
+    const candleWidth = 10;
+    const candleGap = 4;
+    const maxCandles = Math.floor(width / (candleWidth + candleGap));
+    
+    // Initialize with some historical candles
+    for (let i = 0; i < maxCandles; i++) {
+      const open = currentPrice;
+      const close = open + (Math.random() - 0.5) * 20;
+      const high = Math.max(open, close) + Math.random() * 10;
+      const low = Math.min(open, close) - Math.random() * 10;
+      candles.push({
+        open,
+        close,
+        high,
+        low,
+        x: i * (candleWidth + candleGap),
+      });
+      currentPrice = close;
+    }
+
+    let lastUpdate = Date.now();
+    let tickCounter = 0;
+
+    const render = () => {
+      ctx.clearRect(0, 0, width, height);
+
+      const now = Date.now();
+      
+      // Update price and candles every 100ms
+      if (now - lastUpdate > 100) {
+        tickCounter++;
+        const lastCandle = candles[candles.length - 1];
+        
+        // Simulate realistic price movement
+        const volatility = 5;
+        const change = (Math.random() - 0.48) * volatility; 
+        const newPrice = lastCandle.close + change;
+        
+        lastCandle.close = newPrice;
+        lastCandle.high = Math.max(lastCandle.high, newPrice);
+        lastCandle.low = Math.min(lastCandle.low, newPrice);
+        
+        setPrice(newPrice);
+
+        // Create new candle every 5 ticks (500ms)
+        if (tickCounter % 5 === 0) {
+          candles.shift();
+          const newOpen = newPrice;
+          const newClose = newOpen + (Math.random() - 0.5) * 10;
+          candles.push({
+            open: newOpen,
+            close: newClose,
+            high: Math.max(newOpen, newClose) + Math.random() * 5,
+            low: Math.min(newOpen, newClose) - Math.random() * 5,
+            x: lastCandle.x + (candleWidth + candleGap),
+          });
+          
+          // Shift x positions left to create scrolling effect
+          candles.forEach((c, idx) => {
+            c.x = idx * (candleWidth + candleGap);
+          });
+        }
+        lastUpdate = now;
+      }
+
+      // Calculate min/max for Y-axis scaling
+      let minPrice = Infinity;
+      let maxPrice = -Infinity;
+      candles.forEach(c => {
+        minPrice = Math.min(minPrice, c.low);
+        maxPrice = Math.max(maxPrice, c.high);
+      });
+      
+      // Add padding
+      const range = maxPrice - minPrice;
+      minPrice -= range * 0.1;
+      maxPrice += range * 0.1;
+      const priceRange = maxPrice - minPrice;
+
+      const getY = (val: number) => {
+        return height - 40 - ((val - minPrice) / priceRange) * (height - 80);
+      };
+
+      // Draw Grid
+      ctx.strokeStyle = "rgba(245, 243, 239, 0.05)";
+      ctx.lineWidth = 1;
+      for (let i = 0; i < 5; i++) {
+        const y = 40 + (i * (height - 80)) / 4;
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(width, y);
+        ctx.stroke();
+      }
+
+      // Draw Candles
+      candles.forEach(c => {
+        const x = c.x + candleWidth / 2;
+        const yOpen = getY(c.open);
+        const yClose = getY(c.close);
+        const yHigh = getY(c.high);
+        const yLow = getY(c.low);
+
+        const isBullish = c.close >= c.open;
+        
+        // Wick (Line)
+        ctx.strokeStyle = isBullish ? "rgba(245, 243, 239, 0.5)" : "rgba(245, 243, 239, 0.2)"; 
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(x, yHigh);
+        ctx.lineTo(x, yLow);
+        ctx.stroke();
+
+        // Body (Rectangle)
+        const bodyHeight = Math.max(Math.abs(yClose - yOpen), 2); // Min 2px height
+        const bodyY = Math.min(yOpen, yClose);
+        
+        if (isBullish) {
+          // White Candle
+          ctx.fillStyle = "#F5F3EF"; // Pure Off-White
+        } else {
+          // Black/Dark Candle
+          ctx.fillStyle = "#08090B"; // Midnight Black (with border)
+          ctx.strokeStyle = "#F5F3EF"; // Outline for visibility
+          ctx.lineWidth = 1;
+        }
+
+        ctx.fillRect(c.x, bodyY, candleWidth, bodyHeight);
+        if (!isBullish) {
+          ctx.strokeRect(c.x, bodyY, candleWidth, bodyHeight);
+        }
+      });
+
+      // Draw Price Line (Current Price)
+      const currentY = getY(candles[candles.length - 1].close);
+      ctx.strokeStyle = "rgba(245, 243, 239, 0.3)";
+      ctx.setLineDash([5, 5]);
+      ctx.beginPath();
+      ctx.moveTo(0, currentY);
+      ctx.lineTo(width, currentY);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Draw Price Tag
+      ctx.fillStyle = "#F5F3EF";
+      ctx.fillRect(width - 90, currentY - 12, 85, 24);
+      ctx.fillStyle = "#08090B";
+      ctx.font = "bold 12px monospace";
+      ctx.fillText(candles[candles.length - 1].close.toFixed(2), width - 80, currentY + 4);
+
+      animationFrameId = requestAnimationFrame(render);
+    };
+
+    render();
+
+    return () => cancelAnimationFrame(animationFrameId);
+  }, []);
+
   return (
     <section className="py-24 border-t border-border/50 bg-[#08090B] overflow-hidden relative">
-      <div className="absolute inset-0 opacity-[0.02] pointer-events-none">
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#F5F3EF_1px,transparent_1px),linear-gradient(to_bottom,#F5F3EF_1px,transparent_1px)] bg-size[3rem_3rem]" />
-      </div>
-
       <div className="max-w-7xl mx-auto px-6 relative z-10">
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+        
+        {/* Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-6 border-b border-border/50 pb-6">
           <div>
-            <p className="text-sm font-semibold tracking-[0.2em] text-muted uppercase mb-4">
-              Live Market Pulse
+            <p className="text-sm font-semibold tracking-[0.2em] text-muted uppercase mb-3 flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-white animate-pulse" /> Live Market Pulse
             </p>
-            <h2 className="font-serif text-4xl md:text-5xl font-bold">Performance in motion.</h2>
+            <h2 className="font-serif text-3xl md:text-4xl font-bold">
+              Vishal Capital Ltd. <span className="text-muted text-xl md:text-2xl font-normal ml-2">| Alpha Strategy</span>
+            </h2>
           </div>
-
+          
           <div className="flex gap-8">
             <div>
-              <p className="text-xs text-muted mb-1">Strategy Return</p>
-              <p className="text-2xl font-mono text-[#4ADE80]">+42.8%</p>
+              <p className="text-xs text-muted mb-1 uppercase tracking-wider">Index Price</p>
+              <p className="text-3xl font-mono text-foreground">{price.toFixed(2)}</p>
             </div>
             <div>
-              <p className="text-xs text-muted mb-1">Sharpe Ratio</p>
-              <p className="text-2xl font-mono text-foreground">1.87</p>
+              <p className="text-xs text-muted mb-1 uppercase tracking-wider">24H Change</p>
+              <p className="text-3xl font-mono text-white">+14.82%</p>
             </div>
             <div>
-              <p className="text-xs text-muted mb-1">Max Drawdown</p>
-              <p className="text-2xl font-mono text-[#F87171]">-8.4%</p>
+              <p className="text-xs text-muted mb-1 uppercase tracking-wider">Sharpe</p>
+              <p className="text-3xl font-mono text-foreground">1.92</p>
             </div>
           </div>
         </div>
 
-        <div className="bg-[#121418] border border-border rounded-2xl p-6 h-100 w-full relative">
-          <ResponsiveContainer width="100%" height="100%">
-            <AreaChart data={data} margin={{ top: 10, right: 0, left: 0, bottom: 0 }}>
-              <defs>
-                <linearGradient id="colorValue" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#F5F3EF" stopOpacity={0.3} />
-                  <stop offset="95%" stopColor="#F5F3EF" stopOpacity={0} />
-                </linearGradient>
-              </defs>
-              <XAxis
-                dataKey="name"
-                stroke="#F5F3EF"
-                opacity={0.3}
-                tick={{ fill: "#F5F3EF", fontSize: 12 }}
-                tickLine={false}
-                axisLine={false}
-              />
-              <YAxis
-                stroke="#F5F3EF"
-                opacity={0.3}
-                tick={{ fill: "#F5F3EF", fontSize: 12 }}
-                tickLine={false}
-                axisLine={false}
-                domain={["dataMin - 10", "dataMax + 10"]}
-              />
-              <CartesianGrid strokeDasharray="3 3" stroke="#F5F3EF" opacity={0.05} vertical={false} />
-              <Tooltip
-                contentStyle={{
-                  backgroundColor: "#08090B",
-                  border: "1px solid rgba(245, 243, 239, 0.12)",
-                  borderRadius: "8px",
-                  color: "#F5F3EF",
-                }}
-                itemStyle={{ color: "#F5F3EF" }}
-              />
-              <Area
-                type="monotone"
-                dataKey="value"
-                stroke="#F5F3EF"
-                strokeWidth={2}
-                fillOpacity={1}
-                fill="url(#colorValue)"
-              />
-            </AreaChart>
-          </ResponsiveContainer>
-
-          <div className="absolute top-6 right-6 bg-[#08090B]/80 backdrop-blur-md border border-border rounded-full px-4 py-2 flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-[#4ADE80] animate-pulse" />
-            <span className="text-xs font-semibold tracking-wider text-foreground">Live Simulation</span>
-          </div>
+        {/* Chart Container */}
+        <div className="bg-[#121418] border border-border rounded-2xl p-4 md:p-6 w-full h-112.5 relative shadow-2xl">
+          <canvas ref={canvasRef} className="w-full h-full" />
+        </div>
+        
+        <div className="mt-4 flex justify-between text-xs text-muted font-mono">
+          <span>* Simulated institutional data feed.</span>
+          <span>Updates every 100ms</span>
         </div>
       </div>
     </section>

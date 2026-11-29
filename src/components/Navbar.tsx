@@ -33,9 +33,9 @@ export default function Navbar() {
     >
       <nav className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
         {/* Logo */}
-        <a href="#home" className="font-serif text-2xl font-bold tracking-tight text-foreground">
+        <Link to="/home" className="font-serif text-2xl font-bold tracking-tight text-foreground">
           Vishal Goswami
-        </a>
+        </Link>
 
         {/* Desktop Links */}
         <ul className="hidden md:flex items-center space-x-8">

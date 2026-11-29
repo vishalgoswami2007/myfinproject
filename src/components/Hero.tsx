@@ -57,7 +57,7 @@ export default function Hero() {
           </div>
 
           {/* Right Column - Animation */}
-          <div className="hidden lg:flex justify-center items-center relative">
+          <div className="hidden lg:flex cursor-pointer justify-center items-center relative">
             <HeroQuantVisual />
           </div>
 
