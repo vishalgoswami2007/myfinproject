@@ -12,6 +12,7 @@ import Blog from "../components/Blog";
 import Footer from "../components/Footer";
 import CookieBanner from "../components/CookieBanner";
 import SEO from "../components/SEO";
+import ImageGallery from "../components/ImageGallery";
 
 export default function HomePage() {
   // useEffect(() => {
@@ -32,6 +33,7 @@ export default function HomePage() {
       <Skills />
       <Projects />
       <MarketPulse />
+      <ImageGallery />
       <Blog />
       <Footer />
       <CookieBanner />
