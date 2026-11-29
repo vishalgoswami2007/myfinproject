@@ -2,11 +2,19 @@
 
 import HeroQuantVisual from "./HeroQuantVisual";
 import { Link } from "react-router-dom";
-const trustItems = [
-  "Live brokerage floor exposure (Anand Rathi)",
-  "Python / SQL / Power BI Stack",
-  "Institutional Risk & VaR Modeling",
-  "Global Freelance & Research Consulting",
+const capabilities = [
+  "Quantitative Risk Modeling (VaR, CVaR)",
+  "Python Trading Strategy Backtesting",
+  "Power BI Executive Dashboards",
+  "Financial Modeling & Valuation",
+  "Live Order Flow & Market Microstructure",
+  "SQL Database Querying & ETL",
+  "Portfolio Stress Testing (2008 / COVID)",
+  "Fintech Product Analytics",
+  "Rule-Based Swing Trading Systems",
+  "Advanced Excel Automation (VBA)",
+  "Market Research & Content Strategy",
+  "Institutional Client Pitching"
 ];
 
 export default function Hero() {
@@ -64,9 +72,9 @@ export default function Hero() {
         </div>
 
         {/* Trust Strip - Full width below grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 pt-10 border-t border-border">
-          {trustItems.map((item) => (
-            <div key={item} className="flex items-center gap-3 text-sm text-muted">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 pt-20 border-t border-border">
+          {capabilities.map((item) => (
+            <div key={item} className="flex items-center gap-6 text-md text-muted">
               <span className="text-foreground text-xs">◆</span>
               <span>{item}</span>
             </div>

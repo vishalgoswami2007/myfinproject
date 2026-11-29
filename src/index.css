@@ -81,3 +81,9 @@ html {
     animation: radar-ping 2s cubic-bezier(0, 0, 0.2, 1) infinite 0.6s;
   }
 }
+
+
+/* Fix for Canvas parent height */
+.relative.overflow-hidden {
+  min-height: 200px;
+}

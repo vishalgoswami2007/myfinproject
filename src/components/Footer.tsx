@@ -5,6 +5,7 @@ import { Link } from "react-router-dom";
 import { X, CheckCircle2 } from "lucide-react";
 import Typewriter from "./TypewriterText";
 const email = "vishal.goswami.dev@gmail.com";
+import logoImage from "../assets/logo.png"
 
 export default function Footer() {
   // Newsletter state
@@ -58,17 +59,28 @@ export default function Footer() {
         </div>
       )}
 
-      <div className="max-w-7xl mx-auto px-6">
+      <div className="max-w-7xl mx-auto px-3">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
-          {/* Brand */}
+                   {/* Brand */}
           <div className="lg:col-span-1">
-            <Link to="/" className="font-serif text-2xl font-bold tracking-tight text-foreground mb-4 block">
-              V.G.
+            <Link to="/" className="flex items-center gap-3 mb-6">
+              <img 
+                src={logoImage} 
+                alt="Vishal Capitals Logo" 
+                className="h-10 w-auto object-contain"
+              />
+              <span className="font-serif text-2xl font-bold tracking-tight text-foreground">
+                Vishal Capitals.
+              </span>
             </Link>
+            
+            {/* Description Text */}
             <p className="text-sm text-muted leading-relaxed mb-6">
               Institutional-grade financial analytics, quantitative risk modeling, and trading strategies
               for global fintech and prop desks.
             </p>
+            
+            {/* Timezone badges */}
             <div className="flex flex-wrap gap-2 text-xs text-muted">
               <span className="border border-border px-2 py-1 rounded-full">IST</span>
               <span className="border border-border px-2 py-1 rounded-full">GMT</span>

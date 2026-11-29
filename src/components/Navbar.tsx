@@ -3,6 +3,7 @@
 import { Link } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
+import logoImage from "../assets/logo.png";
 
 const navLinks = [
   { name: "Home", href: "/" },
@@ -32,9 +33,18 @@ export default function Navbar() {
       }`}
     >
       <nav className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-        {/* Logo */}
-        <Link to="/home" className="font-serif text-2xl font-bold tracking-tight text-foreground">
-          Vishal Goswami
+       {/* LOGO SECTION */}
+        <Link to="/" className="flex items-center gap-2">
+        
+          <img 
+            src={logoImage} 
+            alt="Vishal Capitals Logo" 
+            className="h-10 w-auto object-contain" // h-10 matlab height 40px, width auto adjust hogi
+          />
+          {/* Company Name */}
+          <span className="font-serif text-2xl font-bold tracking-tight text-foreground">
+            Vishal Capitals.
+          </span>
         </Link>
 
         {/* Desktop Links */}

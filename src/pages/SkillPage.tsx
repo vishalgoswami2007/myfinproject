@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
-import SkillsVisual from "../components/SkillsVisual";
+import ServicesVisual from "../components/ServicesVisual"; // <- Services wala hi visual use karenge
 import { detailedSkills } from "../lib/data";
 import { Database, TrendingUp, ShieldAlert, Briefcase, ChevronRight, CheckCircle2 } from "lucide-react";
 
@@ -16,36 +16,33 @@ const iconMap = {
 
 export default function SkillsPage() {
   const [activeTab, setActiveTab] = useState(detailedSkills[0].id);
-
   const activeCategory = detailedSkills.find((cat) => cat.id === activeTab) || detailedSkills[0];
 
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Navbar />
 
-      {/* Hero Section */}
-      <div className="pt-40 pb-16 relative overflow-hidden border-b border-border/50">
-        <div className="absolute inset-0 opacity-[0.03] pointer-events-none">
-          <div className="absolute inset-0 bg-[linear-gradient(to_right,#F5F3EF_1px,transparent_1px),linear-gradient(to_bottom,#F5F3EF_1px,transparent_1px)] bg-size[4rem_4rem]" />
-        </div>
+      {/* Hero Section with Network Animation */}
+      <div className="relative pt-40 pb-16 overflow-hidden border-b border-border/50 min-h-112.5 flex items-center">
         
-        <div className="max-w-7xl mx-auto px-6 relative z-10">
-          <p className="text-sm text-center font-semibold tracking-[0.2em] text-muted uppercase mb-4">
+        {/* Background Animation */}
+        <div className="absolute inset-0 z-0">
+          <ServicesVisual />
+        </div>
+
+        {/* Text Content */}
+        <div className="max-w-7xl mx-auto px-6 relative z-10 text-center w-full">
+          <p className="text-sm font-semibold tracking-[0.2em] text-muted uppercase mb-4">
             Technical & Financial Stack
           </p>
-          <h1 className="font-serif text-center text-5xl md:text-7xl font-bold mb-6">
+          <h1 className="font-serif text-5xl md:text-7xl font-bold mb-6">
             The Arsenal. <br />
             <span className="text-muted">Tested on the desk.</span>
           </h1>
-          <p className="text-ls  text-center text-shadow-black">
+          <p className="text-lg text-muted max-w-2xl mx-auto">
             From Python backtesting engines to boardroom-ready Power BI dashboards. Here is the exact stack I use to deliver institutional-grade results.
           </p>
-          <div className="hidden lg:flex justify-center items-center h-25">
-              <SkillsVisual />
-            </div>
         </div>
-
-            
       </div>
 
       {/* Interactive Section */}
@@ -85,7 +82,6 @@ export default function SkillsPage() {
           {/* Right Side - Skill Details */}
           <div className="lg:col-span-8">
             <div className="bg-[#121418] border border-border rounded-3xl p-8 md:p-12 relative overflow-hidden h-full">
-              {/* Decorative Grid */}
               <div className="absolute top-0 right-0 w-64 h-64 bg-[radial-gradient(circle,rgba(245,243,239,0.05)_1px,transparent_1px)] bg-size[16px_16px] opacity-20 pointer-events-none" />
 
               <h2 className="font-serif text-3xl font-bold mb-8 flex items-center gap-3">

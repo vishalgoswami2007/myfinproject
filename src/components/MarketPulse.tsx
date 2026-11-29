@@ -193,7 +193,7 @@ export default function MarketPulse() {
               <span className="w-2 h-2 rounded-full bg-white animate-pulse" /> Live Market Pulse
             </p>
             <h2 className="font-serif text-3xl md:text-4xl font-bold">
-              Vishal Capital Ltd. <span className="text-muted text-xl md:text-2xl font-normal ml-2">| Alpha Strategy</span>
+              Vishal Capitals. <span className="text-muted text-xl md:text-2xl font-normal ml-2">| Alpha Strategy</span>
             </h2>
           </div>
           

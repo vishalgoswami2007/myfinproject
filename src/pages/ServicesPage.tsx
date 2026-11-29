@@ -3,6 +3,7 @@
 import { Link } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import ServicesVisual from "../components/ServicesVisual";
 import { detailedServices } from "../lib/data";
 import { BarChart3, Code2, ShieldCheck, PenTool, CheckCircle2, ArrowRight } from "lucide-react";
 
@@ -18,13 +19,16 @@ export default function ServicesPage() {
     <div className="min-h-screen bg-background text-foreground">
       <Navbar />
       
-      {/* Hero Section */}
-      <div className="pt-40 pb-20 relative overflow-hidden border-b border-border/50">
-        {/* Background Grid */}
-        <div className="absolute inset-0 opacity-[0.03] pointer-events-none">
-          <div className="absolute inset-0 bg-[linear-gradient(to_right,#F5F3EF_1px,transparent_1px),linear-gradient(to_bottom,#F5F3EF_1px,transparent_1px)] bg-size[4rem_4rem]" />
+      {/* Hero Section with Animation */}
+      <div className="relative pt-40 pb-20 overflow-hidden border-b border-border/50 min-h-125 flex items-center">
+        
+        {/* Background Animation */}
+        <div className="absolute inset-0 z-0">
+          <ServicesVisual />
         </div>
-        <div className="max-w-7xl mx-auto px-6 relative z-10 text-center">
+
+        {/* Text Content (z-10 ensures it's above the canvas) */}
+        <div className="max-w-7xl mx-auto px-6 relative z-10 text-center w-full">
           <p className="text-sm font-semibold tracking-[0.2em] text-muted uppercase mb-4">
             Global Freelance Services
           </p>
@@ -49,10 +53,10 @@ export default function ServicesPage() {
                 key={service.id} 
                 className="bg-[#121418] border border-border rounded-3xl p-10 flex flex-col hover:border-foreground/20 transition-all duration-500 group relative overflow-hidden"
               >
-                {/* Subtle glow on hover */}
+                {/* Subtle Glow on Hover */}
                 <div className="absolute top-0 right-0 w-64 h-64 bg-foreground/5 blur-[80px] rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
 
-                {/* Icon & Title */}
+                {/* Icon & Tag */}
                 <div className="flex items-start justify-between mb-8 relative z-10">
                   <div className="w-14 h-14 bg-[#08090B] border border-border rounded-2xl flex items-center justify-center group-hover:border-foreground/50 transition-colors duration-300">
                     <Icon size={24} className="text-foreground" />
@@ -62,6 +66,7 @@ export default function ServicesPage() {
                   </span>
                 </div>
 
+                {/* Title & Tagline */}
                 <h2 className="font-serif text-3xl font-bold mb-3 relative z-10">{service.title}</h2>
                 <p className="text-sm font-medium text-foreground/60 mb-6 relative z-10">{service.tagline}</p>
                 <p className="text-muted leading-relaxed mb-8 grow relative z-10">
@@ -90,7 +95,7 @@ export default function ServicesPage() {
                   </p>
                 </div>
 
-                {/* CTA */}
+                {/* CTA Button */}
                 <div className="mt-8 relative z-10">
                   <Link 
                     to="/contact" 
