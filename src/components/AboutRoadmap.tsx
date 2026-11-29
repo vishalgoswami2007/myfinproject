@@ -1,12 +1,13 @@
 // src/components/AboutRoadmap.tsx
 import { useEffect, useRef, useState } from "react";
 import { roadmapSteps } from "../lib/data";
-import { Briefcase, BarChart3, ShieldCheck, Target } from "lucide-react";
+import { Briefcase, BarChart3, ShieldCheck, Target , GraduationCap } from "lucide-react";
 
 const iconMap = {
   briefcase: Briefcase,
   chart: BarChart3,
   shield: ShieldCheck,
+  graduation: GraduationCap, 
   target: Target,
 };
 

@@ -12,7 +12,8 @@ export default function TypewriterText() {
   const [typingSpeed, setTypingSpeed] = useState(150);
 
   useEffect(() => {
-    let timer: NodeJS.Timeout;
+   
+    let timer: ReturnType<typeof setTimeout>;
     
     const handleType = () => {
       const i = loopNum % words.length;
