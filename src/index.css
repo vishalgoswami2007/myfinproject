@@ -1,11 +1,10 @@
-/* src/index.css */
-@import "tailwindcss";
-
-
+/* 1. Google Fonts Import (Sabse upar) */
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap');
 
+/* 2. Tailwind CSS v4 Import (Isse upar kuch nahi hona chahiye) */
+@import "tailwindcss";
 
-/* Base theme */
+/* 3. Base Styles */
 body {
   background-color: #08090B;
   color: #F5F3EF;
@@ -19,13 +18,12 @@ h1, h2, h3, h4 {
   letter-spacing: -0.02em;
 }
 
-/* Selection color */
 ::selection {
   background-color: #F5F3EF;
   color: #08090B;
 }
 
-/* Custom Scrollbar */
+/* 4. Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
@@ -40,15 +38,11 @@ h1, h2, h3, h4 {
   background: rgba(245, 243, 239, 0.2);
 }
 
-/* Smooth scrolling for anchor links */
 html {
   scroll-behavior: smooth;
 }
 
-/* src/index.css */
-
-/* ... (Tera purana code jo font, body, scrollbar ka hai) ... */
-
+/* 5. Custom Animations (Marquee) */
 @layer utilities {
   @keyframes marquee-scroll {
     0% { transform: translateX(0%); }
