@@ -3,6 +3,7 @@
 import { Link } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import BlogsVisual from "../components/BlogsVisual"; // <- Import karo
 import { blogPosts } from "../lib/data";
 
 export default function BlogsPage() {
@@ -10,19 +11,19 @@ export default function BlogsPage() {
     <div className="min-h-screen bg-background text-foreground">
       <Navbar />
       
-      {/* Hero Section */}
-      <div className="pt-40 pb-16 border-b border-border/50 relative overflow-hidden">
-        <div className="absolute inset-0 opacity-[0.03] pointer-events-none">
-          <div className="absolute inset-0 bg-[linear-gradient(to_right,#F5F3EF_1px,transparent_1px),linear-gradient(to_bottom,#F5F3EF_1px,transparent_1px)] bg-size[4rem_4rem]" />
-        </div>
-        <div className="max-w-7xl mx-auto px-6 relative z-10">
-          <p className="text-sm text-center font-semibold tracking-[0.2em] text-muted uppercase mb-4">
+      {/* Hero Section with Animation */}
+      <div className="relative pt-40 pb-16 border-b border-border/50 overflow-hidden">
+        {/* Background Canvas Animation */}
+        <BlogsVisual />
+
+        <div className="max-w-7xl mx-auto px-6 relative z-10 text-center">
+          <p className="text-sm font-semibold tracking-[0.2em] text-muted uppercase mb-4">
             Blogs & Market Insights
           </p>
-          <h1 className="font-serif text-center text-5xl md:text-7xl font-bold mb-6">
+          <h1 className="font-serif text-5xl md:text-7xl font-bold mb-6">
             The Editorial.
           </h1>
-          <p className="text-ls  text-center text-shadow-black">
+          <p className="text-lg text-muted max-w-2xl mx-auto">
             Deep-dive analysis on market microstructure, quantitative risk, and fintech trends. Written from the desk, for the global market.
           </p>
         </div>
