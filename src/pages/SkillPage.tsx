@@ -6,6 +6,7 @@ import Footer from "../components/Footer";
 import ServicesVisual from "../components/ServicesVisual"; // <- Services wala hi visual use karenge
 import { detailedSkills } from "../lib/data";
 import { Database, TrendingUp, ShieldAlert, Briefcase, ChevronRight, CheckCircle2 } from "lucide-react";
+import SEO from "../components/SEO";
 
 const iconMap = {
   data: Database,
@@ -19,6 +20,11 @@ export default function SkillsPage() {
   const activeCategory = detailedSkills.find((cat) => cat.id === activeTab) || detailedSkills[0];
 
   return (
+     <>
+      <SEO 
+        title="Vishal Capitals | Institutional Financial Analytics & Risk Management"
+        description="Vishal Goswami - Financial Analyst & Market Risk Strategist. Offering quantitative risk modeling, trading strategy backtesting, and financial analytics for global fintech and prop desks."
+      />
     <div className="min-h-screen bg-background text-foreground">
       <Navbar />
 
@@ -132,5 +138,6 @@ export default function SkillsPage() {
 
       <Footer />
     </div>
+     </>
   );
 }

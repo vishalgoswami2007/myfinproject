@@ -7,6 +7,7 @@ import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import { ArrowLeft, Clock, Calendar } from "lucide-react";
 
+
 export default function SingleBlogPage() {
   const { slug } = useParams();
   const post = blogPosts.find((p) => p.id === slug);

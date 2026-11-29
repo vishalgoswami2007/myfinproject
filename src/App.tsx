@@ -11,11 +11,13 @@ import BlogsPage from "./pages/BlogsPage";
 import SingleBlogPage from "./pages/SingleBlogPage";
 import ContactPage from "./pages/ContactPage";
 import ProjectPage from "./pages/ProjectPage";
+import { HelmetProvider } from "react-helmet-async";
 
 export default function App() {
   return (
-    <BrowserRouter>
-      <ScrollToTop /> 
+    <HelmetProvider>
+       <BrowserRouter>
+         <ScrollToTop /> 
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/about" element={<AboutPage />} />
@@ -28,6 +30,7 @@ export default function App() {
         <Route path="/contact" element={<ContactPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
-    </BrowserRouter>
+       </BrowserRouter>
+    </HelmetProvider>
   );
 }

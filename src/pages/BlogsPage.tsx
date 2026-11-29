@@ -5,9 +5,15 @@ import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import BlogsVisual from "../components/BlogsVisual"; // <- Import karo
 import { blogPosts } from "../lib/data";
+import SEO from "../components/SEO";
 
 export default function BlogsPage() {
   return (
+     <>
+      <SEO 
+        title="Vishal Capitals | Institutional Financial Analytics & Risk Management"
+        description="Vishal Goswami - Financial Analyst & Market Risk Strategist. Offering quantitative risk modeling, trading strategy backtesting, and financial analytics for global fintech and prop desks."
+      />
     <div className="min-h-screen bg-background text-foreground">
       <Navbar />
       
@@ -73,5 +79,6 @@ export default function BlogsPage() {
 
       <Footer />
     </div>
+    </>
   );
 }

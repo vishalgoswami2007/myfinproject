@@ -5,6 +5,7 @@ import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import ContactVisual from "../components/ContactVisual";
 import { Mail, MapPin, Clock, CheckCircle2, X } from "lucide-react";
+import SEO from "../components/SEO";
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -43,6 +44,11 @@ export default function ContactPage() {
   };
 
   return (
+    <>
+      <SEO 
+        title="Vishal Capitals | Institutional Financial Analytics & Risk Management"
+        description="Vishal Goswami - Financial Analyst & Market Risk Strategist. Offering quantitative risk modeling, trading strategy backtesting, and financial analytics for global fintech and prop desks."
+      />
     <div className="min-h-screen bg-background text-foreground">
       <Navbar />
 
@@ -248,5 +254,6 @@ export default function ContactPage() {
 
       <Footer />
     </div>
+     </>
   );
 }

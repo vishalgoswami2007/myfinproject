@@ -6,6 +6,7 @@ import Footer from "../components/Footer";
 import ServicesVisual from "../components/ServicesVisual";
 import { detailedServices } from "../lib/data";
 import { BarChart3, Code2, ShieldCheck, PenTool, CheckCircle2, ArrowRight } from "lucide-react";
+import SEO from "../components/SEO";
 
 const iconMap = {
   chart: BarChart3,
@@ -16,6 +17,12 @@ const iconMap = {
 
 export default function ServicesPage() {
   return (
+
+     <>
+      <SEO 
+        title="Vishal Capitals | Institutional Financial Analytics & Risk Management"
+        description="Vishal Goswami - Financial Analyst & Market Risk Strategist. Offering quantitative risk modeling, trading strategy backtesting, and financial analytics for global fintech and prop desks."
+      />
     <div className="min-h-screen bg-background text-foreground">
       <Navbar />
       
@@ -132,5 +139,6 @@ export default function ServicesPage() {
 
       <Footer />
     </div>
+     </>
   );
 }
