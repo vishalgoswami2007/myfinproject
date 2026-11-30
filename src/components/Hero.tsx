@@ -36,7 +36,7 @@ export default function Hero() {
           {/* Left Column - Text */}
           <div className="animate-fade-in">
             <p className="text-sm md:text-base font-semibold tracking-[0.2em] text-muted uppercase mb-6">
-              Financial Analyst • Market Risk & Trading Strategist
+              Financial Analyst • Algo-Trading Developer & Trading Strategist | Helping Traders & Startups Automate Strategies , Backtest Models & Manage Market Risk
             </p>
 
             <h1 className="text-5xl md:text-6xl xl:text-7xl font-serif font-bold leading-[1.1] mb-8">
