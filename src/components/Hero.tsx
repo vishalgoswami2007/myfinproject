@@ -33,7 +33,7 @@ export default function Hero() {
         {/* 2-Column Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-20">
           
-          {/* Left Column - Text */}4
+          {/* Left Column - Text */}
           <div className="animate-fade-in">
             <p className="text-sm md:text-base font-semibold tracking-[0.2em] text-muted uppercase mb-6">
               Financial Analyst • Algo-Trading Developer & Trading Strategist
