@@ -26,6 +26,7 @@ export default function SEO({
       <meta name="robots" content="index, follow" />
 
       <meta property="og:type" content="website" />
+      <meta property="og:site_name" content="Vishal Capitals" />
       <meta property="og:url" content={url} />
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
